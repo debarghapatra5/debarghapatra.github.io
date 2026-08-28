@@ -1,2 +1,2 @@
 # debarghapatra.github.io
-Geospatial Portfolio | Remote Sensing | Urban-Environmental Analysis | Google Earth Engine |
+Personal portfolio of Debargha Patra — Geospatial Analyst, GIS & Remote Sensing Professional.
