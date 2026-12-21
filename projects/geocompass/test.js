@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const {solve,dms}=require('./geo.js');
+const close=(a,b,t)=>assert.ok(Math.abs(a-b)<t,`${a} vs ${b}`);
+let r=solve([0,0],[0,1]);close(r.distance,111195.08,0.1);close(r.bearing,90,0.0001);assert.equal(r.direction,'E');
+r=solve([0,0],[1,0]);close(r.bearing,0,0.0001);assert.equal(r.direction,'N');
+r=solve([0,179.5],[0,-179.5]);close(r.distance,111195.08,0.1);close(r.bearing,90,0.0001);
+assert.equal(solve([0,0],[0,0]).bearing,null);assert.equal(solve([0,0],[0,180]).bearing,null);assert.equal(solve([90,0],[90,90]).bearing,null);
+assert.throws(()=>solve([91,0],[0,0]));assert.throws(()=>solve(['0',0],[0,0]));
+assert.equal(dms(-22.5,'lat'),'22° 30′ 0.00″ S');assert.equal(dms(12.9999999,'lon'),'13° 0′ 0.00″ E');
+console.log('GeoCompass numerical tests passed');
